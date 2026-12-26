@@ -76,7 +76,7 @@ export function assertionFromString(expected: string): Assertion {
     expected.startsWith('python:') ||
     (expected.startsWith('file://') && (expected.endsWith('.py') || expected.includes('.py:')))
   ) {
-    const sliceLength = expected.startsWith('python:') ? 'python:'.length : 'file://'.length;
+    const sliceLength = expected.startsWith('python:') ? 'python:'.length : 0;
     const functionBody = expected.slice(sliceLength).trim();
     return {
       type: 'python',
